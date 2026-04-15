@@ -3,6 +3,7 @@
 #include"worker.h"
 #include<string>
 #include<fstream>
+#include<vector>
 const std::string FILENAME = "worker.txt";
 class workermanager
 {
@@ -14,7 +15,7 @@ public:
 	//记录文件中职工的个数
 	int m_empnum;
 	//员工数组的指针
-	worker** m_emparry;
+	std::vector<worker*> m_emparry;
 	//判断文件是否为空 标志
 	bool fileisempty;
 	void addnewworker();

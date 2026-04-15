@@ -4,17 +4,53 @@
 #include"boss.h"
 #include<vector>
 #include<string>
+int  workermanager::getnum()
+{
+	std:: ifstream ifs;
+	ifs.open(FILENAME);
+	int id;
+	std::string name;
+	int depid;
+	int num=0;
+	while (ifs >> id && ifs >> name && ifs >> depid)
+	{
+		num++;
+	}
+	return num;
+}
 workermanager::workermanager()
+{
+	std::ifstream ifs;
+	ifs.open(FILENAME);
+	//文件不存在
+	if (!ifs.is_open())
 	{
 		m_empnum = 0;
-		m_emparry = NULL;
+		m_emparry = {};
+		fileisempty = true;
+		ifs.close();
+		return;
 	}
+	char ch;
+	ifs >> ch;
+	//文件存在但是为空
+	if (ifs.eof())
+	{
+		m_empnum = 0;
+		m_emparry = {};
+		fileisempty = true;
+		ifs.close();
+		return;
+	}
+	//文件不为空
+	int num = getnum();
+	m_empnum = num;
+}
 workermanager::~workermanager()
 {
-	if (m_emparry != NULL)
+	for(worker*worker:m_emparry)
 	{
-		delete[] m_emparry;
-		m_emparry = NULL;
+		delete worker;
 	}
 }
 void workermanager::addfile()
@@ -91,11 +127,11 @@ void workermanager::addnewworker()
 			default:
 				break;
 			}
-			newemp.push_back(worker);
+			m_emparry.push_back(worker);
 		}
-		delete[] m_emparry;
-		m_emparry = newemp.data();
 		m_empnum = m_empnum + newnum;
+		//更新标志职工为空的信号
+		fileisempty = false;
 		std::cout << "成功添加！" << std::endl;
 		addfile();
 	}
