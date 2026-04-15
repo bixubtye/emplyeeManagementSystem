@@ -1,0 +1,19 @@
+# 忽略 Visual Studio 的本地配置文件
+.vs/
+
+# 忽略所有编译生成的文件夹和文件
+Debug/
+Release/
+x64/
+x86/
+bin/
+obj/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.log
+
+# 忽略用户个性化设置
+*.user
+*.suo
