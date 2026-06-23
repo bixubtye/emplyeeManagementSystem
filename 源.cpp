@@ -20,16 +20,22 @@ int main()
 			wm.addnewworker();
 			break;
 		case 2:
+			wm.showworker();
 			break;
 		case 3:
+			wm.deleteemp();
 			break;
 		case 4:
+			wm.modemp();
 			break;
 		case 5:
+			wm.findemp();
 			break;
 		case 6:
+			wm.sortemp();
 			break;
 		case 7:
+			wm.clearemp();
 			break;
 		default:
 			system("cls");
